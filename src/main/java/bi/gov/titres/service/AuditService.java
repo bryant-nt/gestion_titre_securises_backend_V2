@@ -1,6 +1,6 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.dto.admin.JournalAuditResponse;
+import bi.gov.titres.dto.response.JournalAuditResponse;
 import bi.gov.titres.entity.JournalAudit;
 import bi.gov.titres.entity.enums.ActionAudit;
 import bi.gov.titres.repository.JournalAuditRepository;
@@ -9,14 +9,13 @@ import bi.gov.titres.util.RequestUtils;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import java.time.LocalDateTime;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.time.LocalDateTime;
-import java.util.List;
 
 /** Journal d'audit : qui a créé, modifié, supprimé, imprimé... et quand. */
 @Slf4j

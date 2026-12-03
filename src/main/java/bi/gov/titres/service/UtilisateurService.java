@@ -1,8 +1,8 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.common.dto.PageResponse;
-import bi.gov.titres.dto.utilisateur.UtilisateurRequest;
-import bi.gov.titres.dto.utilisateur.UtilisateurResponse;
+import bi.gov.titres.dto.request.UtilisateurRequest;
+import bi.gov.titres.dto.response.PageResponse;
+import bi.gov.titres.dto.response.UtilisateurResponse;
 import bi.gov.titres.entity.Role;
 import bi.gov.titres.entity.Utilisateur;
 import bi.gov.titres.entity.enums.ActionAudit;
@@ -12,16 +12,15 @@ import bi.gov.titres.repository.RoleRepository;
 import bi.gov.titres.repository.UserSessionRepository;
 import bi.gov.titres.repository.UtilisateurRepository;
 import bi.gov.titres.security.SecurityUtils;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Objects;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor

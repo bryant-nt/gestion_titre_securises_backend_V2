@@ -1,10 +1,10 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.dto.stat.DashboardDto.Dashboard;
-import bi.gov.titres.dto.stat.DashboardDto.Graphe;
-import bi.gov.titres.dto.stat.DashboardDto.Kpi;
-import bi.gov.titres.dto.stat.DashboardDto.Serie;
-import bi.gov.titres.dto.stat.DashboardDto.Tableau;
+import bi.gov.titres.dto.response.Dashboard;
+import bi.gov.titres.dto.response.Graphe;
+import bi.gov.titres.dto.response.Kpi;
+import bi.gov.titres.dto.response.Serie;
+import bi.gov.titres.dto.response.Tableau;
 import bi.gov.titres.entity.enums.ActionAudit;
 import bi.gov.titres.entity.enums.MilieuCadastral;
 import bi.gov.titres.entity.enums.NatureTitre;
@@ -18,9 +18,6 @@ import bi.gov.titres.entity.enums.TypeTitre;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.math.BigDecimal;
 import java.text.NumberFormat;
 import java.time.Duration;
@@ -36,6 +33,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Tableaux de bord thématiques. Toutes les requêtes sont en lecture seule (JPQL) ;

@@ -1,19 +1,18 @@
 package bi.gov.titres.controller;
 
-import bi.gov.titres.common.dto.MessageResponse;
-import bi.gov.titres.common.dto.PageResponse;
-import bi.gov.titres.dto.admin.JournalConnexionResponse;
-import bi.gov.titres.dto.admin.SessionResponse;
+import bi.gov.titres.dto.response.JournalConnexionResponse;
+import bi.gov.titres.dto.response.MessageResponse;
+import bi.gov.titres.dto.response.PageResponse;
+import bi.gov.titres.dto.response.SessionResponse;
 import bi.gov.titres.entity.enums.TypeEvenementConnexion;
 import bi.gov.titres.service.SessionAdminService;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.time.LocalDateTime;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
-import java.time.LocalDateTime;
-import java.util.List;
 
 @Tag(name = "Sessions et journal des connexions")
 @RestController

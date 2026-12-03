@@ -1,23 +1,22 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.dto.admin.TypeDocumentDto.Reponse;
-import bi.gov.titres.dto.admin.TypeDocumentDto.Requete;
+import bi.gov.titres.dto.request.TypeDocumentRequest;
+import bi.gov.titres.dto.response.TypeDocumentResponse;
 import bi.gov.titres.entity.TypeDocumentRef;
 import bi.gov.titres.entity.enums.ActionAudit;
 import bi.gov.titres.exception.BusinessException;
 import bi.gov.titres.exception.ResourceNotFoundException;
 import bi.gov.titres.repository.DocumentScanneRepository;
 import bi.gov.titres.repository.TypeDocumentRefRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.text.Normalizer;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /** Types de documents scannés : la liste vient de la table type_document, plus du code. */
 @Service
@@ -31,7 +30,7 @@ public class TypeDocumentService {
     private final AuditService auditService;
 
     @Transactional(readOnly = true)
-    public List<Reponse> lister() {
+    public List<TypeDocumentResponse> lister() {
         Map<String, Long> nombres = new HashMap<>();
         for (Object[] o : documentRepository.compterParType()) nombres.put(String.valueOf(o[0]), (Long) o[1]);
         return repository.findAllByOrderByOrdreAscLibelleAsc().stream().map(t -> reponse(t, nombres.getOrDefault(t.getCode(), 0L))).toList();
@@ -51,7 +50,7 @@ public class TypeDocumentService {
     }
 
     @Transactional
-    public Reponse enregistrer(Long id, Requete r) {
+    public TypeDocumentResponse enregistrer(Long id, TypeDocumentRequest r) {
         String code = code(r.code());
         if (repository.existsByCodeIgnoreCaseAndIdNot(code, id == null ? -1L : id)) {
             throw new BusinessException("Le code « " + code + " » existe déjà", HttpStatus.CONFLICT);
@@ -102,8 +101,8 @@ public class TypeDocumentService {
         return c.length() > 40 ? c.substring(0, 40) : c;
     }
 
-    private static Reponse reponse(TypeDocumentRef t, long nombre) {
-        return new Reponse(t.getId(), t.getCode(), t.getLibelle(), t.getIcone(), t.getDescription(), t.getOrdre(), t.isActif(),
+    private static TypeDocumentResponse reponse(TypeDocumentRef t, long nombre) {
+        return new TypeDocumentResponse(t.getId(), t.getCode(), t.getLibelle(), t.getIcone(), t.getDescription(), t.getOrdre(), t.isActif(),
                 t.isSysteme(), t.isAjoutManuel(), nombre);
     }
 }

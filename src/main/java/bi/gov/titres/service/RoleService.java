@@ -1,8 +1,8 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.dto.admin.PermissionResponse;
-import bi.gov.titres.dto.admin.RoleRequest;
-import bi.gov.titres.dto.admin.RoleResponse;
+import bi.gov.titres.dto.request.RoleRequest;
+import bi.gov.titres.dto.response.PermissionResponse;
+import bi.gov.titres.dto.response.RoleResponse;
 import bi.gov.titres.entity.Permission;
 import bi.gov.titres.entity.Role;
 import bi.gov.titres.entity.enums.ActionAudit;
@@ -11,14 +11,13 @@ import bi.gov.titres.exception.ResourceNotFoundException;
 import bi.gov.titres.repository.PermissionRepository;
 import bi.gov.titres.repository.RoleRepository;
 import bi.gov.titres.repository.UtilisateurRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor

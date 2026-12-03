@@ -1,19 +1,18 @@
 package bi.gov.titres.controller;
 
-import bi.gov.titres.dto.titre.CroquisApercuRequest;
-import bi.gov.titres.dto.titre.CroquisApercuResponse;
+import bi.gov.titres.dto.request.CroquisApercuRequest;
+import bi.gov.titres.dto.response.CroquisApercuResponse;
 import bi.gov.titres.service.CroquisService;
 import bi.gov.titres.service.TexteTitreService;
 import bi.gov.titres.util.Lettres;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.Map;
 
 @Tag(name = "Outils : croquis et lettres")
 @RestController

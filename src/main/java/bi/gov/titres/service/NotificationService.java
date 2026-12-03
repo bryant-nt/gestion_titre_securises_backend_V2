@@ -1,7 +1,7 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.common.dto.PageResponse;
-import bi.gov.titres.dto.admin.NotificationResponse;
+import bi.gov.titres.dto.response.NotificationResponse;
+import bi.gov.titres.dto.response.PageResponse;
 import bi.gov.titres.entity.Notification;
 import bi.gov.titres.entity.Utilisateur;
 import bi.gov.titres.entity.enums.TypeNotification;
@@ -9,13 +9,12 @@ import bi.gov.titres.exception.ResourceNotFoundException;
 import bi.gov.titres.repository.NotificationRepository;
 import bi.gov.titres.repository.UtilisateurRepository;
 import bi.gov.titres.security.SecurityUtils;
+import java.time.LocalDateTime;
+import java.util.Objects;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.time.LocalDateTime;
-import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor

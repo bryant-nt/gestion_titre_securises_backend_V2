@@ -1,28 +1,23 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.entity.enums.TypeDocument;
-
-import bi.gov.titres.entity.DocumentScanne;
-
-import java.util.Map;
-import java.util.LinkedHashMap;
-import java.util.ArrayList;
-import bi.gov.titres.pdf.TitreDocument;
-import bi.gov.titres.entity.enums.TypeTitre;
-import bi.gov.titres.common.dto.PageResponse;
-import bi.gov.titres.dto.titre.DemandeReimpressionResponse;
-import bi.gov.titres.dto.titre.ImpressionResponse;
-import bi.gov.titres.dto.titre.VerificationResponse;
+import bi.gov.titres.dto.response.DemandeReimpressionResponse;
+import bi.gov.titres.dto.response.ImpressionResponse;
+import bi.gov.titres.dto.response.PageResponse;
+import bi.gov.titres.dto.response.VerificationResponse;
 import bi.gov.titres.entity.DemandeReimpression;
+import bi.gov.titres.entity.DocumentScanne;
 import bi.gov.titres.entity.Impression;
 import bi.gov.titres.entity.TitreFoncier;
 import bi.gov.titres.entity.enums.ActionAudit;
 import bi.gov.titres.entity.enums.StatutDemande;
 import bi.gov.titres.entity.enums.StatutTitre;
+import bi.gov.titres.entity.enums.TypeDocument;
 import bi.gov.titres.entity.enums.TypeImpression;
 import bi.gov.titres.entity.enums.TypeNotification;
+import bi.gov.titres.entity.enums.TypeTitre;
 import bi.gov.titres.exception.BusinessException;
 import bi.gov.titres.exception.ResourceNotFoundException;
+import bi.gov.titres.pdf.TitreDocument;
 import bi.gov.titres.pdf.TitrePdfGenerator;
 import bi.gov.titres.repository.DemandeReimpressionRepository;
 import bi.gov.titres.repository.ImpressionRepository;
@@ -30,19 +25,21 @@ import bi.gov.titres.security.SecurityUtils;
 import bi.gov.titres.util.HashUtils;
 import bi.gov.titres.util.Lettres;
 import bi.gov.titres.util.RequestUtils;
+import java.io.IOException;
+import java.security.SecureRandom;
+import java.time.LocalDateTime;
+import java.time.Year;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.io.IOException;
-import java.security.SecureRandom;
-import java.time.LocalDateTime;
-import java.time.Year;
-import java.util.List;
-import java.util.Optional;
 
 /**
  * Impression sécurisée : aperçu (filigrane), impression unique, réimpression uniquement

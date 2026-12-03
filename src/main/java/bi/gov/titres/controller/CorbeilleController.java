@@ -1,8 +1,8 @@
 package bi.gov.titres.controller;
 
-import bi.gov.titres.common.dto.MessageResponse;
-import bi.gov.titres.common.dto.PageResponse;
-import bi.gov.titres.dto.admin.CorbeilleResponse;
+import bi.gov.titres.dto.response.CorbeilleResponse;
+import bi.gov.titres.dto.response.MessageResponse;
+import bi.gov.titres.dto.response.PageResponse;
 import bi.gov.titres.entity.enums.StatutCorbeille;
 import bi.gov.titres.service.CorbeilleService;
 import io.swagger.v3.oas.annotations.tags.Tag;

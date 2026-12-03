@@ -1,16 +1,16 @@
 package bi.gov.titres.controller;
 
-import bi.gov.titres.common.dto.MessageResponse;
-import bi.gov.titres.common.dto.MotifRequest;
-import bi.gov.titres.common.dto.PageResponse;
-import bi.gov.titres.dto.titre.CroquisApercuResponse;
-import bi.gov.titres.dto.titre.DemandeReimpressionResponse;
-import bi.gov.titres.dto.titre.DocumentResponse;
-import bi.gov.titres.dto.titre.HistoriqueResponse;
-import bi.gov.titres.dto.titre.TextesApercuResponse;
-import bi.gov.titres.dto.titre.TitreListItem;
-import bi.gov.titres.dto.titre.TitreRequest;
-import bi.gov.titres.dto.titre.TitreResponse;
+import bi.gov.titres.dto.request.MotifRequest;
+import bi.gov.titres.dto.request.TitreRequest;
+import bi.gov.titres.dto.response.CroquisApercuResponse;
+import bi.gov.titres.dto.response.DemandeReimpressionResponse;
+import bi.gov.titres.dto.response.DocumentResponse;
+import bi.gov.titres.dto.response.HistoriqueResponse;
+import bi.gov.titres.dto.response.MessageResponse;
+import bi.gov.titres.dto.response.PageResponse;
+import bi.gov.titres.dto.response.TextesApercuResponse;
+import bi.gov.titres.dto.response.TitreListItem;
+import bi.gov.titres.dto.response.TitreResponse;
 import bi.gov.titres.entity.enums.ActionAudit;
 import bi.gov.titres.entity.enums.StatutTitre;
 import bi.gov.titres.entity.enums.TypeDocument;
@@ -21,6 +21,7 @@ import bi.gov.titres.service.ImpressionService;
 import bi.gov.titres.service.TitreService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
@@ -29,8 +30,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
-import java.util.List;
 
 @Tag(name = "Titres fonciers")
 @RestController

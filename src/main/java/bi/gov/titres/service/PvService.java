@@ -1,10 +1,14 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.common.dto.PageResponse;
-import bi.gov.titres.dto.pv.PvDto.*;
-import bi.gov.titres.dto.titre.BorneDto;
-import bi.gov.titres.dto.titre.CroquisApercuRequest;
-import bi.gov.titres.dto.titre.CroquisApercuResponse;
+import bi.gov.titres.dto.commun.BorneDto;
+import bi.gov.titres.dto.commun.SommetDto;
+import bi.gov.titres.dto.request.CroquisApercuRequest;
+import bi.gov.titres.dto.request.PvRequest;
+import bi.gov.titres.dto.response.CroquisApercuResponse;
+import bi.gov.titres.dto.response.DocumentInfo;
+import bi.gov.titres.dto.response.PageResponse;
+import bi.gov.titres.dto.response.PvListItem;
+import bi.gov.titres.dto.response.PvResponse;
 import bi.gov.titres.entity.Commune;
 import bi.gov.titres.entity.PvBornage;
 import bi.gov.titres.entity.PvLocalite;
@@ -20,13 +24,6 @@ import bi.gov.titres.repository.PvSecteurRepository;
 import bi.gov.titres.repository.ZoneRepository;
 import bi.gov.titres.security.SecurityUtils;
 import bi.gov.titres.util.Lettres;
-import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.multipart.MultipartFile;
-
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -35,6 +32,12 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 /** PV d'arpentage et de bornage : saisie, consultation, document numérisé et croquis. */
 @Service

@@ -1,14 +1,13 @@
 package bi.gov.titres.controller;
 
-import bi.gov.titres.common.dto.MessageResponse;
-import bi.gov.titres.common.dto.PageResponse;
-import bi.gov.titres.dto.admin.NotificationResponse;
+import bi.gov.titres.dto.response.MessageResponse;
+import bi.gov.titres.dto.response.NotificationResponse;
+import bi.gov.titres.dto.response.PageResponse;
 import bi.gov.titres.service.NotificationService;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Map;
 
 @Tag(name = "Notifications")
 @RestController

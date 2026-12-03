@@ -1,28 +1,23 @@
 package bi.gov.titres.service;
 
-import org.springframework.beans.factory.ObjectProvider;
-
-import bi.gov.titres.entity.enums.TypeTitre;
-
-import java.util.stream.Collectors;
-import java.util.Set;
-import bi.gov.titres.entity.enums.TypeDocument;
-import bi.gov.titres.entity.enums.NatureTitre;
-import bi.gov.titres.common.dto.PageResponse;
 import bi.gov.titres.croquis.CroquisResultat;
-import bi.gov.titres.dto.titre.CroquisApercuResponse;
-import bi.gov.titres.dto.titre.HistoriqueResponse;
-import bi.gov.titres.dto.titre.TextesApercuResponse;
-import bi.gov.titres.dto.titre.TitreListItem;
-import bi.gov.titres.dto.titre.TitreRequest;
-import bi.gov.titres.dto.titre.TitreResponse;
+import bi.gov.titres.dto.request.TitreRequest;
+import bi.gov.titres.dto.response.CroquisApercuResponse;
+import bi.gov.titres.dto.response.HistoriqueResponse;
+import bi.gov.titres.dto.response.PageResponse;
+import bi.gov.titres.dto.response.TextesApercuResponse;
+import bi.gov.titres.dto.response.TitreListItem;
+import bi.gov.titres.dto.response.TitreResponse;
 import bi.gov.titres.entity.Commune;
 import bi.gov.titres.entity.DocumentScanne;
 import bi.gov.titres.entity.TitreFoncier;
 import bi.gov.titres.entity.enums.ActionAudit;
+import bi.gov.titres.entity.enums.NatureTitre;
 import bi.gov.titres.entity.enums.StatutDemande;
 import bi.gov.titres.entity.enums.StatutTitre;
+import bi.gov.titres.entity.enums.TypeDocument;
 import bi.gov.titres.entity.enums.TypeNotification;
+import bi.gov.titres.entity.enums.TypeTitre;
 import bi.gov.titres.exception.BusinessException;
 import bi.gov.titres.exception.ResourceNotFoundException;
 import bi.gov.titres.mapper.TitreMapper;
@@ -32,14 +27,6 @@ import bi.gov.titres.repository.DocumentScanneRepository;
 import bi.gov.titres.repository.ImpressionRepository;
 import bi.gov.titres.repository.TitreFoncierRepository;
 import bi.gov.titres.security.SecurityUtils;
-import lombok.RequiredArgsConstructor;
-import org.springframework.context.annotation.Lazy;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
@@ -48,6 +35,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.context.annotation.Lazy;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /** Indexation des titres et circuit de validation : Brouillon → Soumis → Vérifié → Validé → Imprimé. */
 @Service

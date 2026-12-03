@@ -1,17 +1,14 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.entity.enums.TypeTitre;
-import bi.gov.titres.entity.enums.NatureTitre;
-import bi.gov.titres.dto.titre.TextesApercuResponse;
+import bi.gov.titres.dto.response.TextesApercuResponse;
 import bi.gov.titres.entity.Proprietaire;
 import bi.gov.titres.entity.TitreFoncier;
 import bi.gov.titres.entity.enums.Civilite;
+import bi.gov.titres.entity.enums.NatureTitre;
+import bi.gov.titres.entity.enums.TypeTitre;
 import bi.gov.titres.pdf.TitreDocument;
 import bi.gov.titres.util.Gabarit;
 import bi.gov.titres.util.Lettres;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -20,6 +17,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
 /**
  * Construit les textes du titre à partir des modèles (textes fixes modifiables)

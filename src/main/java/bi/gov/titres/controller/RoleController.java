@@ -1,17 +1,16 @@
 package bi.gov.titres.controller;
 
-import bi.gov.titres.common.dto.MessageResponse;
-import bi.gov.titres.dto.admin.PermissionResponse;
-import bi.gov.titres.dto.admin.RoleRequest;
-import bi.gov.titres.dto.admin.RoleResponse;
+import bi.gov.titres.dto.request.RoleRequest;
+import bi.gov.titres.dto.response.MessageResponse;
+import bi.gov.titres.dto.response.PermissionResponse;
+import bi.gov.titres.dto.response.RoleResponse;
 import bi.gov.titres.service.RoleService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @Tag(name = "Rôles et permissions")
 @RestController

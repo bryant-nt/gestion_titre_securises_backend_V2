@@ -1,19 +1,18 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.dto.admin.ModeleTexteRequest;
-import bi.gov.titres.dto.admin.ModeleTexteResponse;
+import bi.gov.titres.dto.request.ModeleTexteRequest;
+import bi.gov.titres.dto.response.ModeleTexteResponse;
 import bi.gov.titres.entity.ModeleTexte;
 import bi.gov.titres.entity.enums.ActionAudit;
 import bi.gov.titres.exception.BusinessException;
 import bi.gov.titres.exception.ResourceNotFoundException;
 import bi.gov.titres.repository.ModeleTexteRepository;
 import bi.gov.titres.security.SecurityUtils;
+import java.util.List;
+import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
-import java.util.Set;
 
 /** Textes fixes du titre : modifiables par l'admin, appliqués automatiquement à tous les titres. */
 @Service

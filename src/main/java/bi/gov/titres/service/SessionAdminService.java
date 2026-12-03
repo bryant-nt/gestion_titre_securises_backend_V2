@@ -1,8 +1,8 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.common.dto.PageResponse;
-import bi.gov.titres.dto.admin.JournalConnexionResponse;
-import bi.gov.titres.dto.admin.SessionResponse;
+import bi.gov.titres.dto.response.JournalConnexionResponse;
+import bi.gov.titres.dto.response.PageResponse;
+import bi.gov.titres.dto.response.SessionResponse;
 import bi.gov.titres.entity.JournalConnexion;
 import bi.gov.titres.entity.UserSession;
 import bi.gov.titres.entity.enums.ActionAudit;
@@ -13,14 +13,13 @@ import bi.gov.titres.repository.JournalConnexionRepository;
 import bi.gov.titres.repository.UserSessionRepository;
 import bi.gov.titres.security.SecurityUtils;
 import bi.gov.titres.util.RequestUtils;
+import java.time.LocalDateTime;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.time.LocalDateTime;
-import java.util.List;
 
 /** Sessions actives et journal des connexions. */
 @Service

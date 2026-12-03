@@ -1,10 +1,10 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.dto.admin.CommuneRequest;
-import bi.gov.titres.dto.admin.CommuneResponse;
-import bi.gov.titres.dto.admin.ProvinceRequest;
-import bi.gov.titres.dto.admin.ZoneRequest;
-import bi.gov.titres.dto.admin.ZoneResponse;
+import bi.gov.titres.dto.request.CommuneRequest;
+import bi.gov.titres.dto.request.ProvinceRequest;
+import bi.gov.titres.dto.request.ZoneRequest;
+import bi.gov.titres.dto.response.CommuneResponse;
+import bi.gov.titres.dto.response.ZoneResponse;
 import bi.gov.titres.entity.Commune;
 import bi.gov.titres.entity.Province;
 import bi.gov.titres.entity.Zone;
@@ -14,11 +14,10 @@ import bi.gov.titres.exception.ResourceNotFoundException;
 import bi.gov.titres.repository.CommuneRepository;
 import bi.gov.titres.repository.ProvinceRepository;
 import bi.gov.titres.repository.ZoneRepository;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor

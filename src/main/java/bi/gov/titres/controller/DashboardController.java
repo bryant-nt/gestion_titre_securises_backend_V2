@@ -1,6 +1,6 @@
 package bi.gov.titres.controller;
 
-import bi.gov.titres.dto.stat.DashboardDto.Dashboard;
+import bi.gov.titres.dto.response.Dashboard;
 import bi.gov.titres.service.DashboardService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;

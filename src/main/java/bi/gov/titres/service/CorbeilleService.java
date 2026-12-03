@@ -1,7 +1,7 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.common.dto.PageResponse;
-import bi.gov.titres.dto.admin.CorbeilleResponse;
+import bi.gov.titres.dto.response.CorbeilleResponse;
+import bi.gov.titres.dto.response.PageResponse;
 import bi.gov.titres.entity.Corbeille;
 import bi.gov.titres.entity.enums.ActionAudit;
 import bi.gov.titres.entity.enums.StatutCorbeille;
@@ -9,14 +9,13 @@ import bi.gov.titres.exception.BusinessException;
 import bi.gov.titres.exception.ResourceNotFoundException;
 import bi.gov.titres.repository.CorbeilleRepository;
 import bi.gov.titres.security.SecurityUtils;
+import java.time.LocalDateTime;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.time.LocalDateTime;
 
 /** Corbeille : conserve tout élément supprimé avec son motif, restaurable ou purgeable. */
 @Service

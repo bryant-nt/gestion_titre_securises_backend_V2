@@ -1,6 +1,6 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.dto.titre.DocumentResponse;
+import bi.gov.titres.dto.response.DocumentResponse;
 import bi.gov.titres.entity.DocumentScanne;
 import bi.gov.titres.entity.TitreFoncier;
 import bi.gov.titres.entity.enums.ActionAudit;
@@ -11,19 +11,6 @@ import bi.gov.titres.repository.DocumentScanneRepository;
 import bi.gov.titres.repository.TitreFoncierRepository;
 import bi.gov.titres.security.SecurityUtils;
 import bi.gov.titres.util.HashUtils;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.apache.pdfbox.pdmodel.PDDocument;
-import org.apache.pdfbox.rendering.ImageType;
-import org.apache.pdfbox.rendering.PDFRenderer;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.multipart.MultipartFile;
-
-import javax.imageio.ImageIO;
-import javax.imageio.ImageReader;
-import javax.imageio.stream.ImageInputStream;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
@@ -41,6 +28,18 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
+import javax.imageio.ImageIO;
+import javax.imageio.ImageReader;
+import javax.imageio.stream.ImageInputStream;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.pdfbox.pdmodel.PDDocument;
+import org.apache.pdfbox.rendering.ImageType;
+import org.apache.pdfbox.rendering.PDFRenderer;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * Documents scannés (ancien titre, PV de bornage, attestation...) affichés à côté du formulaire

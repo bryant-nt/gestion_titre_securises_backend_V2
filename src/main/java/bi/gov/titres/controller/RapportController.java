@@ -1,15 +1,18 @@
 package bi.gov.titres.controller;
 
-import bi.gov.titres.common.dto.PageResponse;
-import bi.gov.titres.dto.admin.JournalAuditResponse;
-import bi.gov.titres.dto.stat.ActiviteUtilisateurResponse;
-import bi.gov.titres.dto.stat.TableauDeBordResponse;
+import bi.gov.titres.dto.response.ActiviteUtilisateurResponse;
+import bi.gov.titres.dto.response.JournalAuditResponse;
+import bi.gov.titres.dto.response.PageResponse;
+import bi.gov.titres.dto.response.TableauDeBordResponse;
 import bi.gov.titres.entity.enums.ActionAudit;
 import bi.gov.titres.entity.enums.StatutTitre;
 import bi.gov.titres.entity.enums.TypeImpression;
 import bi.gov.titres.service.RapportService;
 import bi.gov.titres.service.StatistiqueService;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ContentDisposition;
@@ -18,10 +21,6 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.List;
 
 @Tag(name = "Statistiques et rapports")
 @RestController

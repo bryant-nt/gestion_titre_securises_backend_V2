@@ -1,14 +1,24 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.common.dto.PageResponse;
-import bi.gov.titres.dto.archive.ArchiveDto.*;
-import bi.gov.titres.dto.titre.DocumentResponse;
+import bi.gov.titres.dto.request.SortieRequest;
+import bi.gov.titres.dto.response.ContenuClasseur;
+import bi.gov.titres.dto.response.DocumentResponse;
+import bi.gov.titres.dto.response.DossierDetail;
+import bi.gov.titres.dto.response.DossierItem;
+import bi.gov.titres.dto.response.ElementItem;
+import bi.gov.titres.dto.response.ElementResponse;
+import bi.gov.titres.dto.response.ElementResume;
+import bi.gov.titres.dto.response.Emplacement;
+import bi.gov.titres.dto.response.MouvementResponse;
+import bi.gov.titres.dto.response.PageResponse;
+import bi.gov.titres.dto.response.PieceResponse;
+import bi.gov.titres.dto.response.StatistiquesArchive;
 import bi.gov.titres.entity.*;
 import bi.gov.titres.entity.enums.ActionAudit;
 import bi.gov.titres.entity.enums.StatutArchive;
 import bi.gov.titres.entity.enums.TypeDocument;
-import bi.gov.titres.entity.enums.TypeMouvementArchive;
 import bi.gov.titres.entity.enums.TypeElementArchive;
+import bi.gov.titres.entity.enums.TypeMouvementArchive;
 import bi.gov.titres.entity.enums.TypeNotification;
 import bi.gov.titres.entity.enums.VocationMagasin;
 import bi.gov.titres.exception.BusinessException;
@@ -17,6 +27,11 @@ import bi.gov.titres.mapper.TitreMapper;
 import bi.gov.titres.repository.*;
 import bi.gov.titres.security.SecurityUtils;
 import bi.gov.titres.util.Recherche;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.Year;
+import java.util.*;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.ObjectProvider;
@@ -27,12 +42,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.Year;
-import java.util.*;
-import java.util.stream.Collectors;
 
 /**
  * Module Archives : dossiers d'archive des titres fonciers (« NOM Prénom / n° cadastral »),
@@ -109,11 +118,11 @@ public class ArchiveService implements CorbeilleHandler {
     }
 
     @Transactional(readOnly = true)
-    public Statistiques statistiques(long blocs, long magasins, long etageres, long classeurs, long capacite) {
+    public StatistiquesArchive statistiques(long blocs, long magasins, long etageres, long classeurs, long capacite) {
         Map<String, Long> aRanger = new LinkedHashMap<>();
         for (TypeElementArchive t : TypeElementArchive.values()) aRanger.put(t.name(), 0L);
         for (Object[] o : elementRepository.nonClassesParType()) aRanger.put(((TypeElementArchive) o[0]).name(), (Long) o[1]);
-        return new Statistiques(dossierRepository.countBySupprimeFalse(),
+        return new StatistiquesArchive(dossierRepository.countBySupprimeFalse(),
                 dossierRepository.countByStatutAndSupprimeFalse(StatutArchive.EN_PLACE),
                 dossierRepository.countByStatutAndSupprimeFalse(StatutArchive.NON_CLASSE),
                 dossierRepository.countByStatutAndSupprimeFalse(StatutArchive.SORTI),

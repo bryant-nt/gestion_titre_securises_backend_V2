@@ -1,20 +1,42 @@
 package bi.gov.titres.controller;
 
-import bi.gov.titres.common.dto.MessageResponse;
-import bi.gov.titres.common.dto.MotifRequest;
-import bi.gov.titres.common.dto.PageResponse;
-import bi.gov.titres.dto.archive.ArchiveDto.*;
+import bi.gov.titres.dto.request.AjoutPiecesRequest;
+import bi.gov.titres.dto.request.BlocRequest;
+import bi.gov.titres.dto.request.ClassementRequest;
+import bi.gov.titres.dto.request.ClasseurRequest;
+import bi.gov.titres.dto.request.DivisionRequest;
+import bi.gov.titres.dto.request.ElementAjoutRequest;
+import bi.gov.titres.dto.request.ElementClassementRequest;
+import bi.gov.titres.dto.request.EtagereRequest;
+import bi.gov.titres.dto.request.GenererClasseursRequest;
+import bi.gov.titres.dto.request.MagasinRequest;
+import bi.gov.titres.dto.request.MotifRequest;
+import bi.gov.titres.dto.request.ObservationsRequest;
+import bi.gov.titres.dto.request.RetourRequest;
+import bi.gov.titres.dto.request.SortieRequest;
+import bi.gov.titres.dto.request.VersementRequest;
+import bi.gov.titres.dto.response.BlocNoeud;
+import bi.gov.titres.dto.response.ContenuClasseur;
+import bi.gov.titres.dto.response.DivisionResponse;
+import bi.gov.titres.dto.response.DossierDetail;
+import bi.gov.titres.dto.response.DossierItem;
+import bi.gov.titres.dto.response.ElementItem;
+import bi.gov.titres.dto.response.MessageResponse;
+import bi.gov.titres.dto.response.PageResponse;
+import bi.gov.titres.dto.response.StatistiquesArchive;
 import bi.gov.titres.entity.DocumentScanne;
 import bi.gov.titres.entity.enums.ActionAudit;
 import bi.gov.titres.entity.enums.StatutArchive;
-import bi.gov.titres.entity.enums.TypeElementArchive;
 import bi.gov.titres.entity.enums.TypeDocument;
+import bi.gov.titres.entity.enums.TypeElementArchive;
 import bi.gov.titres.service.ArchiveEmplacementService;
 import bi.gov.titres.service.ArchiveService;
 import bi.gov.titres.service.AuditService;
 import bi.gov.titres.service.DocumentService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ContentDisposition;
@@ -24,9 +46,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
-import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 /** Module Archives : répertoire, dossiers, pièces, emplacements, sorties et retours. */
 @Tag(name = "Archives")
@@ -68,7 +87,7 @@ public class ArchiveController {
 
     @GetMapping("/statistiques")
     @PreAuthorize("hasAuthority('ARCHIVE_VIEW')")
-    public Statistiques statistiques() {
+    public StatistiquesArchive statistiques() {
         List<BlocNoeud> a = emplacementService.arborescence();
         long magasins = a.stream().mapToLong(b -> b.magasins().size()).sum();
         long etageres = a.stream().flatMap(b -> b.magasins().stream()).mapToLong(m -> m.etageres().size()).sum();

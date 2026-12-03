@@ -1,6 +1,15 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.dto.pv.PvDto.*;
+import bi.gov.titres.dto.request.LocaliteRequest;
+import bi.gov.titres.dto.request.NumeroCadastralRequest;
+import bi.gov.titres.dto.request.SecteurRequest;
+import bi.gov.titres.dto.request.SerieSecteursRequest;
+import bi.gov.titres.dto.response.CommuneResume;
+import bi.gov.titres.dto.response.LocaliteResponse;
+import bi.gov.titres.dto.response.MilieuInfo;
+import bi.gov.titres.dto.response.ProvinceResume;
+import bi.gov.titres.dto.response.SecteurResponse;
+import bi.gov.titres.dto.response.StatistiquesPv;
 import bi.gov.titres.entity.Commune;
 import bi.gov.titres.entity.Province;
 import bi.gov.titres.entity.PvLocalite;
@@ -15,16 +24,15 @@ import bi.gov.titres.repository.PvBornageRepository;
 import bi.gov.titres.repository.PvLocaliteRepository;
 import bi.gov.titres.repository.PvSecteurRepository;
 import bi.gov.titres.repository.ZoneRepository;
-import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /** Arborescence de consultation et paramétrage du classement cadastral (divisions, codes, centres, localités). */
 @Service
@@ -51,7 +59,7 @@ public class PvConfigService {
     }
 
     @Transactional(readOnly = true)
-    public Statistiques statistiques() {
+    public StatistiquesPv statistiques() {
         Map<Long, Long> pvParProvince = new HashMap<>();
         for (Object[] r : pvRepository.compterParProvince()) pvParProvince.put((Long) r[0], (Long) r[1]);
         List<Commune> communes = communeRepository.findAllByOrderByNomAsc();
@@ -60,7 +68,7 @@ public class PvConfigService {
                         communes.stream().filter(c -> c.getProvince().getId().equals(p.getId())).count(),
                         pvParProvince.getOrDefault(p.getId(), 0L)))
                 .toList();
-        return new Statistiques(pvRepository.countBySupprimeFalse(), provinces, milieux());
+        return new StatistiquesPv(pvRepository.countBySupprimeFalse(), provinces, milieux());
     }
 
     @Transactional(readOnly = true)

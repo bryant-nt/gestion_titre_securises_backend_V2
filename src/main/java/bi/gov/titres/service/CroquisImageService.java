@@ -1,19 +1,18 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.dto.titre.TitreResponse;
+import bi.gov.titres.dto.response.TitreResponse;
 import bi.gov.titres.entity.TitreFoncier;
 import bi.gov.titres.entity.enums.ActionAudit;
 import bi.gov.titres.exception.BusinessException;
 import bi.gov.titres.exception.ResourceNotFoundException;
 import bi.gov.titres.mapper.TitreMapper;
+import java.io.IOException;
+import java.nio.file.Paths;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-
-import java.io.IOException;
-import java.nio.file.Paths;
 
 /** Image du croquis choisie par l'utilisateur dans son répertoire (remplace le dessin automatique). */
 @Service

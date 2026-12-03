@@ -1,27 +1,26 @@
 package bi.gov.titres.controller;
 
-import bi.gov.titres.common.dto.MessageResponse;
-import bi.gov.titres.common.dto.MotifRequest;
-import bi.gov.titres.dto.admin.CommuneRequest;
-import bi.gov.titres.dto.admin.CommuneResponse;
-import bi.gov.titres.dto.admin.ModeleTexteRequest;
-import bi.gov.titres.dto.admin.ModeleTexteResponse;
-import bi.gov.titres.dto.admin.ParametreResponse;
-import bi.gov.titres.dto.admin.ParametreUpdateRequest;
-import bi.gov.titres.dto.admin.ProvinceRequest;
-import bi.gov.titres.dto.admin.ZoneRequest;
-import bi.gov.titres.dto.admin.ZoneResponse;
+import bi.gov.titres.dto.request.CommuneRequest;
+import bi.gov.titres.dto.request.ModeleTexteRequest;
+import bi.gov.titres.dto.request.MotifRequest;
+import bi.gov.titres.dto.request.ParametreUpdateRequest;
+import bi.gov.titres.dto.request.ProvinceRequest;
+import bi.gov.titres.dto.request.ZoneRequest;
+import bi.gov.titres.dto.response.CommuneResponse;
+import bi.gov.titres.dto.response.MessageResponse;
+import bi.gov.titres.dto.response.ModeleTexteResponse;
+import bi.gov.titres.dto.response.ParametreResponse;
+import bi.gov.titres.dto.response.ZoneResponse;
 import bi.gov.titres.entity.Province;
 import bi.gov.titres.service.ModeleTexteService;
 import bi.gov.titres.service.ParametreService;
 import bi.gov.titres.service.ReferentielService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @Tag(name = "Paramétrage : modèles de texte, paramètres, référentiels")
 @RestController

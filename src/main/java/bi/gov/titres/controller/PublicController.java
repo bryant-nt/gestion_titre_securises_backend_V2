@@ -1,16 +1,15 @@
 package bi.gov.titres.controller;
 
-import bi.gov.titres.dto.titre.VerificationResponse;
+import bi.gov.titres.dto.response.VerificationResponse;
 import bi.gov.titres.service.ImpressionService;
 import bi.gov.titres.service.ParametreService;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import java.util.Map;
 
 /** Routes sans authentification : vérification d'un titre par QR code, informations d'affichage. */
 @Tag(name = "Public")

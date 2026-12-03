@@ -1,16 +1,29 @@
 package bi.gov.titres.controller;
 
-import bi.gov.titres.common.dto.MessageResponse;
-import bi.gov.titres.common.dto.MotifRequest;
-import bi.gov.titres.common.dto.PageResponse;
-import bi.gov.titres.dto.pv.PvDto.*;
-import bi.gov.titres.dto.titre.CroquisApercuResponse;
+import bi.gov.titres.dto.request.LocaliteRequest;
+import bi.gov.titres.dto.request.MotifRequest;
+import bi.gov.titres.dto.request.NumeroCadastralRequest;
+import bi.gov.titres.dto.request.PvRequest;
+import bi.gov.titres.dto.request.SecteurRequest;
+import bi.gov.titres.dto.request.SerieSecteursRequest;
+import bi.gov.titres.dto.response.CommuneResume;
+import bi.gov.titres.dto.response.CroquisApercuResponse;
+import bi.gov.titres.dto.response.LocaliteResponse;
+import bi.gov.titres.dto.response.MessageResponse;
+import bi.gov.titres.dto.response.PageResponse;
+import bi.gov.titres.dto.response.PvListItem;
+import bi.gov.titres.dto.response.PvResponse;
+import bi.gov.titres.dto.response.SecteurResponse;
+import bi.gov.titres.dto.response.StatistiquesPv;
 import bi.gov.titres.entity.PvBornage;
 import bi.gov.titres.entity.enums.MilieuCadastral;
 import bi.gov.titres.service.PvConfigService;
 import bi.gov.titres.service.PvService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ContentDisposition;
@@ -20,10 +33,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
-import java.nio.charset.StandardCharsets;
-import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 /** Module « Archives cadastrales » : PV d'arpentage et de bornage classés par localisation géographique. */
 @Tag(name = "Archives cadastrales (PV d'arpentage et de bornage)")
@@ -38,7 +47,7 @@ public class PvController {
     // ---- Consultation : province › commune › milieu › division / code / centre
     @GetMapping("/statistiques")
     @PreAuthorize("hasAuthority('PV_VIEW')")
-    public Statistiques statistiques() {
+    public StatistiquesPv statistiques() {
         return configService.statistiques();
     }
 

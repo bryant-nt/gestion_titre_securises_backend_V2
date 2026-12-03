@@ -1,28 +1,27 @@
 package bi.gov.titres.mapper;
 
-import bi.gov.titres.dto.titre.BorneDto;
-import bi.gov.titres.dto.titre.ConstructionDto;
-import bi.gov.titres.dto.titre.ProprietaireDto;
-import bi.gov.titres.dto.titre.TitreListItem;
-import bi.gov.titres.dto.titre.TitreRequest;
-import bi.gov.titres.dto.titre.TitreResponse;
+import bi.gov.titres.dto.commun.BorneDto;
+import bi.gov.titres.dto.commun.ConstructionDto;
+import bi.gov.titres.dto.commun.ProprietaireDto;
+import bi.gov.titres.dto.request.TitreRequest;
+import bi.gov.titres.dto.response.TitreListItem;
+import bi.gov.titres.dto.response.TitreResponse;
 import bi.gov.titres.entity.Commune;
 import bi.gov.titres.entity.Proprietaire;
 import bi.gov.titres.entity.TitreBorne;
 import bi.gov.titres.entity.TitreConstruction;
 import bi.gov.titres.entity.TitreFoncier;
-import bi.gov.titres.entity.enums.Remplissage;
 import bi.gov.titres.entity.enums.NatureTitre;
+import bi.gov.titres.entity.enums.Remplissage;
 import bi.gov.titres.entity.enums.TypeTitre;
 import bi.gov.titres.util.Lettres;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.springframework.stereotype.Component;
-
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.springframework.stereotype.Component;
 
 @Component
 public class TitreMapper {

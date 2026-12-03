@@ -1,22 +1,16 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.common.dto.PageResponse;
-import bi.gov.titres.dto.admin.JournalAuditResponse;
-import bi.gov.titres.dto.stat.ActiviteUtilisateurResponse;
-import bi.gov.titres.dto.titre.ImpressionResponse;
+import bi.gov.titres.dto.response.ActiviteUtilisateurResponse;
+import bi.gov.titres.dto.response.ImpressionResponse;
+import bi.gov.titres.dto.response.JournalAuditResponse;
+import bi.gov.titres.dto.response.PageResponse;
 import bi.gov.titres.entity.enums.ActionAudit;
 import bi.gov.titres.entity.enums.StatutTitre;
 import bi.gov.titres.entity.enums.TypeImpression;
+import bi.gov.titres.mapper.TitreMapper;
 import bi.gov.titres.repository.ImpressionRepository;
 import bi.gov.titres.repository.JournalAuditRepository;
 import bi.gov.titres.repository.TitreFoncierRepository;
-import bi.gov.titres.mapper.TitreMapper;
-import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Sort;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -25,6 +19,11 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /** Rapports : audit (qui a indexé / modifié / supprimé), activité par utilisateur, exports CSV (Excel). */
 @Service

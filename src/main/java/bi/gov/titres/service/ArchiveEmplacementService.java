@@ -1,22 +1,31 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.dto.archive.ArchiveDto.*;
+import bi.gov.titres.dto.request.BlocRequest;
+import bi.gov.titres.dto.request.ClasseurRequest;
+import bi.gov.titres.dto.request.DivisionRequest;
+import bi.gov.titres.dto.request.EtagereRequest;
+import bi.gov.titres.dto.request.GenererClasseursRequest;
+import bi.gov.titres.dto.request.MagasinRequest;
+import bi.gov.titres.dto.response.BlocNoeud;
+import bi.gov.titres.dto.response.ClasseurNoeud;
+import bi.gov.titres.dto.response.DivisionResponse;
+import bi.gov.titres.dto.response.EtagereNoeud;
+import bi.gov.titres.dto.response.MagasinNoeud;
 import bi.gov.titres.entity.*;
 import bi.gov.titres.entity.enums.ActionAudit;
 import bi.gov.titres.entity.enums.VocationMagasin;
 import bi.gov.titres.exception.BusinessException;
 import bi.gov.titres.exception.ResourceNotFoundException;
 import bi.gov.titres.repository.*;
-import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Organisation physique des archives, telle que la pratiquent les archivistes :

@@ -1,8 +1,8 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.dto.stat.TableauDeBordResponse;
-import bi.gov.titres.dto.stat.TableauDeBordResponse.Libelle;
-import bi.gov.titres.dto.stat.TableauDeBordResponse.Serie;
+import bi.gov.titres.dto.response.TableauDeBordResponse.Libelle;
+import bi.gov.titres.dto.response.TableauDeBordResponse.Serie;
+import bi.gov.titres.dto.response.TableauDeBordResponse;
 import bi.gov.titres.entity.enums.StatutCorbeille;
 import bi.gov.titres.entity.enums.StatutDemande;
 import bi.gov.titres.entity.enums.StatutTitre;
@@ -17,10 +17,6 @@ import bi.gov.titres.repository.JournalConnexionRepository;
 import bi.gov.titres.repository.TitreFoncierRepository;
 import bi.gov.titres.repository.UtilisateurRepository;
 import bi.gov.titres.util.Lettres;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
@@ -28,6 +24,9 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor

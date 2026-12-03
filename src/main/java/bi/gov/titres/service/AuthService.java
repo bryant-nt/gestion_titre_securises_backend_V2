@@ -1,9 +1,9 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.dto.auth.AuthResponse;
-import bi.gov.titres.dto.auth.ChangerMotDePasseRequest;
-import bi.gov.titres.dto.auth.LoginRequest;
-import bi.gov.titres.dto.auth.ProfilResponse;
+import bi.gov.titres.dto.request.ChangerMotDePasseRequest;
+import bi.gov.titres.dto.request.LoginRequest;
+import bi.gov.titres.dto.response.AuthResponse;
+import bi.gov.titres.dto.response.ProfilResponse;
 import bi.gov.titres.entity.JournalConnexion;
 import bi.gov.titres.entity.Permission;
 import bi.gov.titres.entity.UserSession;
@@ -18,6 +18,10 @@ import bi.gov.titres.security.JwtService;
 import bi.gov.titres.security.SecurityUtils;
 import bi.gov.titres.util.HashUtils;
 import jakarta.servlet.http.HttpServletRequest;
+import java.time.LocalDateTime;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
@@ -26,12 +30,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
-
-import java.time.LocalDateTime;
-import java.util.Optional;
-import java.util.UUID;
-import java.util.stream.Collectors;
-
 import static bi.gov.titres.util.RequestUtils.ip;
 import static bi.gov.titres.util.RequestUtils.userAgent;
 

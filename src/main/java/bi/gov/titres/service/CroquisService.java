@@ -5,19 +5,18 @@ import bi.gov.titres.croquis.CroquisMoteur;
 import bi.gov.titres.croquis.CroquisResultat;
 import bi.gov.titres.croquis.Pt;
 import bi.gov.titres.croquis.SvgRenderer;
-import bi.gov.titres.dto.titre.BorneDto;
-import bi.gov.titres.dto.titre.ConstructionDto;
-import bi.gov.titres.dto.titre.CroquisApercuRequest;
-import bi.gov.titres.dto.titre.CroquisApercuResponse;
+import bi.gov.titres.dto.commun.BorneDto;
+import bi.gov.titres.dto.commun.ConstructionDto;
+import bi.gov.titres.dto.request.CroquisApercuRequest;
+import bi.gov.titres.dto.response.CroquisApercuResponse;
 import bi.gov.titres.entity.TitreFoncier;
 import bi.gov.titres.mapper.TitreMapper;
 import bi.gov.titres.util.Lettres;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
 /** Passerelle entre les données saisies et le moteur de croquis. */
 @Service

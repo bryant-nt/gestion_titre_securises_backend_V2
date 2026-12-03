@@ -1,11 +1,11 @@
 package bi.gov.titres.controller;
 
-import bi.gov.titres.common.dto.MessageResponse;
-import bi.gov.titres.dto.auth.AuthResponse;
-import bi.gov.titres.dto.auth.ChangerMotDePasseRequest;
-import bi.gov.titres.dto.auth.LoginRequest;
-import bi.gov.titres.dto.auth.ProfilResponse;
-import bi.gov.titres.dto.auth.RefreshRequest;
+import bi.gov.titres.dto.request.ChangerMotDePasseRequest;
+import bi.gov.titres.dto.request.LoginRequest;
+import bi.gov.titres.dto.request.RefreshRequest;
+import bi.gov.titres.dto.response.AuthResponse;
+import bi.gov.titres.dto.response.MessageResponse;
+import bi.gov.titres.dto.response.ProfilResponse;
 import bi.gov.titres.service.AuthService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;

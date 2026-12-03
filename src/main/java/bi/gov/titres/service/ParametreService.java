@@ -1,18 +1,17 @@
 package bi.gov.titres.service;
 
-import bi.gov.titres.dto.admin.ParametreResponse;
-import bi.gov.titres.dto.admin.ParametreUpdateRequest;
+import bi.gov.titres.dto.request.ParametreUpdateRequest;
+import bi.gov.titres.dto.response.ParametreResponse;
 import bi.gov.titres.entity.ParametreSysteme;
 import bi.gov.titres.entity.enums.ActionAudit;
 import bi.gov.titres.exception.BusinessException;
 import bi.gov.titres.repository.ParametreSystemeRepository;
 import bi.gov.titres.security.SecurityUtils;
+import java.time.LocalDateTime;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.time.LocalDateTime;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor

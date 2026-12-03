@@ -1,21 +1,19 @@
 package bi.gov.titres.service;
 
+import bi.gov.titres.dto.response.TitreListItem;
 import bi.gov.titres.entity.ParametreSysteme;
 import bi.gov.titres.repository.ParametreSystemeRepository;
 import bi.gov.titres.repository.TitreFoncierRepository;
 import bi.gov.titres.security.SecurityUtils;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import java.time.LocalDateTime;
-import bi.gov.titres.dto.titre.TitreListItem;
-
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Numérotation du livre foncier pour les premières délivrances : le volume courant (ex. « E DXLVI »)
