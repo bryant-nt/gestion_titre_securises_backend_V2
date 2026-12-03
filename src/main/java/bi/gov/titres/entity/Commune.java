@@ -14,6 +14,7 @@ public class Commune {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "commune_id")
     private Long id;
 
     @ManyToOne(fetch = FetchType.EAGER, optional = false)
@@ -22,6 +23,10 @@ public class Commune {
 
     @Column(nullable = false, unique = true, length = 20)
     private String code;
+
+    /** Numéro cadastral de la commune (ex. « 01 » → affiché « 01/Kayanza »). */
+    @Column(name = "numero_cadastral", length = 10)
+    private String numeroCadastral;
 
     @Column(nullable = false, length = 100)
     private String nom;

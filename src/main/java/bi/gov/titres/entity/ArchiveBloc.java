@@ -16,6 +16,7 @@ public class ArchiveBloc extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "bloc_id")
     private Long id;
 
     @Column(nullable = false, unique = true, length = 20)

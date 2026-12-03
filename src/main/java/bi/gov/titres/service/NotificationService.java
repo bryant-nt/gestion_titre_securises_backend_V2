@@ -36,7 +36,7 @@ public class NotificationService {
     @Transactional
     public void notifierUtilisateur(String username, String titre, String message, TypeNotification type, String lien) {
         if (username == null) return;
-        utilisateurRepository.findByUsernameAndSupprimeFalse(username)
+        utilisateurRepository.findByUsernameIgnoreCaseAndSupprimeFalse(username)
                 .ifPresent(u -> creer(u, titre, message, type, lien));
     }
 

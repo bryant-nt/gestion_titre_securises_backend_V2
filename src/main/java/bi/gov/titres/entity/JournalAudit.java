@@ -17,6 +17,7 @@ public class JournalAudit {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "audit_id")
     private Long id;
 
     @Column(name = "utilisateur_id")
@@ -41,12 +42,10 @@ public class JournalAudit {
     @Column(length = 1000)
     private String description;
 
-    @Lob
-    @Column(name = "anciennes_valeurs", columnDefinition = "LONGTEXT")
+    @Column(name = "anciennes_valeurs", columnDefinition = "TEXT")
     private String anciennesValeurs;
 
-    @Lob
-    @Column(name = "nouvelles_valeurs", columnDefinition = "LONGTEXT")
+    @Column(name = "nouvelles_valeurs", columnDefinition = "TEXT")
     private String nouvellesValeurs;
 
     @Column(name = "adresse_ip", length = 60)

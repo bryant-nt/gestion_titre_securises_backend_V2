@@ -25,6 +25,7 @@ public class TitreFoncier extends SoftDeleteEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "titre_id")
     private Long id;
 
     @Column(name = "numero_dossier", nullable = false, unique = true, length = 30)

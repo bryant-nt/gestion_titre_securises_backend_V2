@@ -24,6 +24,7 @@ public class ArchiveElement extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "element_id")
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

@@ -20,6 +20,7 @@ public class TypeDocumentRef extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "type_document_id")
     private Long id;
 
     /** Code enregistré avec chaque document : CERTIFICAT_ENREGISTREMENT */

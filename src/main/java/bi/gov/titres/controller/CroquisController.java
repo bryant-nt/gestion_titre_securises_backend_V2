@@ -25,7 +25,7 @@ public class CroquisController {
 
     /** Aperçu instantané du croquis pendant la saisie des coordonnées. */
     @PostMapping("/croquis/apercu")
-    @PreAuthorize("hasAnyAuthority('TITRE_CREATE','TITRE_UPDATE','TITRE_VIEW')")
+    @PreAuthorize("hasAnyAuthority('TITRE_CREATE','TITRE_UPDATE','TITRE_VIEW','PV_VIEW','PV_MANAGE')")
     public CroquisApercuResponse apercu(@RequestBody CroquisApercuRequest req) {
         return croquisService.apercu(req);
     }

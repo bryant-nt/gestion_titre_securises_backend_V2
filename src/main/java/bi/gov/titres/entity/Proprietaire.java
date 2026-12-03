@@ -15,6 +15,7 @@ public class Proprietaire {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "proprietaire_id")
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

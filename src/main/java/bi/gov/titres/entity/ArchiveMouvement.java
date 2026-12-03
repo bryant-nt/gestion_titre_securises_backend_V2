@@ -18,6 +18,7 @@ public class ArchiveMouvement {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "mouvement_id")
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

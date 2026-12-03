@@ -19,6 +19,7 @@ public class DemandeReimpression {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "demande_id")
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

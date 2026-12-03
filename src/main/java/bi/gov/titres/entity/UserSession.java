@@ -16,7 +16,7 @@ import java.time.LocalDateTime;
 public class UserSession {
 
     @Id
-    @Column(length = 36)
+    @Column(name = "session_id", length = 36)
     private String id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

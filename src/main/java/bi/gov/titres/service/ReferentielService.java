@@ -85,10 +85,12 @@ public class ReferentielService {
                 .orElseThrow(() -> new ResourceNotFoundException("Province", req.provinceId())));
         c.setNom(req.nom().trim());
         c.setActif(req.actif() == null || req.actif());
+        c.setNumeroCadastral(req.numeroCadastral() == null || req.numeroCadastral().isBlank() ? null : req.numeroCadastral().trim());
     }
 
     private static CommuneResponse toResponse(Commune c) {
-        return new CommuneResponse(c.getId(), c.getCode(), c.getNom(), c.isActif(), c.getProvince().getId(), c.getProvince().getNom());
+        return new CommuneResponse(c.getId(), c.getCode(), c.getNom(), c.isActif(), c.getProvince().getId(), c.getProvince().getNom(),
+                c.getNumeroCadastral());
     }
 
     // ---- Zones (rattachées à une commune)

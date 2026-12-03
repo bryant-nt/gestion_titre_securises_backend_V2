@@ -47,8 +47,8 @@ public class UtilisateurService implements CorbeilleHandler {
 
     @Transactional
     public UtilisateurResponse creer(UtilisateurRequest req) {
-        if (repository.existsByUsername(req.username())) throw new BusinessException("Ce nom d'utilisateur existe déjà");
-        if (req.email() != null && !req.email().isBlank() && repository.existsByEmail(req.email())) {
+        if (repository.existsByUsernameIgnoreCase(req.username())) throw new BusinessException("Ce nom d'utilisateur existe déjà");
+        if (req.email() != null && !req.email().isBlank() && repository.existsByEmailIgnoreCase(req.email())) {
             throw new BusinessException("Cet email est déjà utilisé");
         }
         MotDePasseValidator.valider(req.motDePasse());
@@ -66,7 +66,7 @@ public class UtilisateurService implements CorbeilleHandler {
     @Transactional
     public UtilisateurResponse modifier(Long id, UtilisateurRequest req) {
         Utilisateur u = charger(id);
-        if (req.email() != null && !req.email().isBlank() && repository.existsByEmailAndIdNot(req.email(), id)) {
+        if (req.email() != null && !req.email().isBlank() && repository.existsByEmailIgnoreCaseAndIdNot(req.email(), id)) {
             throw new BusinessException("Cet email est déjà utilisé");
         }
         if (Objects.equals(id, SecurityUtils.userId()) && !u.getRole().getId().equals(req.roleId())) {

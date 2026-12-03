@@ -17,10 +17,11 @@ public class Notification {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "notification_id")
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "destinataire_id")
+    @JoinColumn(name = "utilisateur_id")
     private Utilisateur destinataire;
 
     @Column(nullable = false, length = 150)

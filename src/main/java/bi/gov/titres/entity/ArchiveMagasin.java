@@ -17,6 +17,7 @@ public class ArchiveMagasin extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "magasin_id")
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

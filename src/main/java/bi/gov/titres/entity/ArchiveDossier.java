@@ -23,6 +23,7 @@ public class ArchiveDossier extends SoftDeleteEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "dossier_id")
     private Long id;
 
     /** Cote d'archive, ex. ARC-2026-000015 */

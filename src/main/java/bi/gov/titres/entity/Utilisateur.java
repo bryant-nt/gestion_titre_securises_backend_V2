@@ -17,6 +17,7 @@ public class Utilisateur extends SoftDeleteEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "utilisateur_id")
     private Long id;
 
     @Column(length = 40)

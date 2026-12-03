@@ -17,6 +17,7 @@ public class TitreBorne {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "borne_id")
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

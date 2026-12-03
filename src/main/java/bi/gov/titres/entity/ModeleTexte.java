@@ -16,6 +16,7 @@ public class ModeleTexte extends SoftDeleteEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "modele_id")
     private Long id;
 
     @Column(nullable = false, unique = true, length = 60)

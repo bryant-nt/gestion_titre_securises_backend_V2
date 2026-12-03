@@ -59,7 +59,7 @@ public class AuthService {
      */
     public AuthResponse login(LoginRequest req, HttpServletRequest http) {
         String username = req.username().trim();
-        Optional<Utilisateur> opt = utilisateurRepository.findByUsernameAndSupprimeFalse(username);
+        Optional<Utilisateur> opt = utilisateurRepository.findByUsernameIgnoreCaseAndSupprimeFalse(username);
         if (opt.isEmpty()) {
             journaliserHorsTransaction(null, username, TypeEvenementConnexion.ECHEC, false, "Utilisateur inconnu", null, http);
             throw new BusinessException(MSG_IDENTIFIANTS, HttpStatus.UNAUTHORIZED);

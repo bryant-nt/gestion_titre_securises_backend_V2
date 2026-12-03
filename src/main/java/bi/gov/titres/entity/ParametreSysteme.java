@@ -16,6 +16,7 @@ public class ParametreSysteme {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "parametre_id")
     private Long id;
 
     @Column(nullable = false, unique = true, length = 80)

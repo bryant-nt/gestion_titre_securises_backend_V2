@@ -17,6 +17,7 @@ public class JournalConnexion {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "connexion_id")
     private Long id;
 
     @Column(name = "utilisateur_id")

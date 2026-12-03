@@ -18,6 +18,7 @@ public class Corbeille {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "corbeille_id")
     private Long id;
 
     @Column(nullable = false, length = 60)
@@ -32,8 +33,7 @@ public class Corbeille {
     @Column(length = 255)
     private String libelle;
 
-    @Lob
-    @Column(columnDefinition = "LONGTEXT")
+    @Column(columnDefinition = "TEXT")
     private String donnees;
 
     @Column(nullable = false, length = 500)

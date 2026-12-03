@@ -14,6 +14,7 @@ public class Province {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "province_id")
     private Long id;
 
     @Column(nullable = false, unique = true, length = 20)

@@ -19,6 +19,7 @@ public class Impression {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "impression_id")
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

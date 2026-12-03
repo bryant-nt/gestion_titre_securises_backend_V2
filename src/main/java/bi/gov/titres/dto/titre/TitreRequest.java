@@ -28,7 +28,7 @@ public record TitreRequest(
         @NotBlank(message = "La localité (lieu-dit) est obligatoire") @Size(max = 150) String localite,
         @NotBlank(message = "Le volume est obligatoire") @Size(max = 30) String volume,
         @NotBlank(message = "Le folio est obligatoire") @Size(max = 20) String folio,
-        @Size(max = 40) String numeroCadastral,
+        @NotBlank(message = "Le n° cadastral est obligatoire") @Size(max = 40) String numeroCadastral,
         // Acte d'origine
         @NotBlank(message = "Le type d'acte est obligatoire") String typeActe,
         LocalDate acteDate,

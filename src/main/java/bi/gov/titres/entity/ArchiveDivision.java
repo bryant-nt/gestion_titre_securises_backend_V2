@@ -16,6 +16,7 @@ public class ArchiveDivision extends BaseEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "division_id")
     private Long id;
 
     @Column(nullable = false, unique = true, length = 20)
