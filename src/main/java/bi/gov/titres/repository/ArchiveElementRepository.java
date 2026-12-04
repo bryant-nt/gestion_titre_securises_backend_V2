@@ -29,18 +29,18 @@ public interface ArchiveElementRepository extends JpaRepository<ArchiveElement, 
             select x from ArchiveElement x join fetch x.dossier d left join fetch x.classeur c left join fetch c.etagere e
             left join fetch e.magasin m left join fetch m.bloc left join fetch x.division dv
             where d.supprime = false and x.type = :type
-            and (:t1 is null or d.texteRecherche like :t1) and (:t2 is null or d.texteRecherche like :t2)
-            and (:t3 is null or d.texteRecherche like :t3) and (:t4 is null or d.texteRecherche like :t4)
-            and (:t5 is null or d.texteRecherche like :t5) and (:t6 is null or d.texteRecherche like :t6)
+            and (cast(:t1 as String) is null or d.texteRecherche like cast(:t1 as String)) and (cast(:t2 as String) is null or d.texteRecherche like cast(:t2 as String))
+            and (cast(:t3 as String) is null or d.texteRecherche like cast(:t3 as String)) and (cast(:t4 as String) is null or d.texteRecherche like cast(:t4 as String))
+            and (cast(:t5 as String) is null or d.texteRecherche like cast(:t5 as String)) and (cast(:t6 as String) is null or d.texteRecherche like cast(:t6 as String))
             and (:statut is null or x.statut = :statut)
             and (:divisionId is null or dv.id = :divisionId)
             order by x.cleTri, d.intitule
             """, countQuery = """
             select count(x) from ArchiveElement x join x.dossier d left join x.division dv
             where d.supprime = false and x.type = :type
-            and (:t1 is null or d.texteRecherche like :t1) and (:t2 is null or d.texteRecherche like :t2)
-            and (:t3 is null or d.texteRecherche like :t3) and (:t4 is null or d.texteRecherche like :t4)
-            and (:t5 is null or d.texteRecherche like :t5) and (:t6 is null or d.texteRecherche like :t6)
+            and (cast(:t1 as String) is null or d.texteRecherche like cast(:t1 as String)) and (cast(:t2 as String) is null or d.texteRecherche like cast(:t2 as String))
+            and (cast(:t3 as String) is null or d.texteRecherche like cast(:t3 as String)) and (cast(:t4 as String) is null or d.texteRecherche like cast(:t4 as String))
+            and (cast(:t5 as String) is null or d.texteRecherche like cast(:t5 as String)) and (cast(:t6 as String) is null or d.texteRecherche like cast(:t6 as String))
             and (:statut is null or x.statut = :statut)
             and (:divisionId is null or dv.id = :divisionId)
             """)

@@ -20,11 +20,11 @@ public interface PvBornageRepository extends JpaRepository<PvBornage, Long> {
               AND (:milieu IS NULL OR p.secteur.milieu = :milieu)
               AND (:secteurId IS NULL OR p.secteur.id = :secteurId)
               AND (:localiteId IS NULL OR l.id = :localiteId)
-              AND (:q IS NULL
-                   OR LOWER(p.numeroPv) LIKE :q OR LOWER(p.numeroCadastral) LIKE :q
-                   OR LOWER(p.demandeur) LIKE :q OR LOWER(p.situationParcelle) LIKE :q
-                   OR LOWER(p.geometreNom) LIKE :q OR LOWER(l.nom) LIKE :q
-                   OR LOWER(p.commune.nom) LIKE :q OR LOWER(p.secteur.libelle) LIKE :q)
+              AND (cast(:q as String) IS NULL
+                   OR LOWER(p.numeroPv) LIKE cast(:q as String) OR LOWER(p.numeroCadastral) LIKE cast(:q as String)
+                   OR LOWER(p.demandeur) LIKE cast(:q as String) OR LOWER(p.situationParcelle) LIKE cast(:q as String)
+                   OR LOWER(p.geometreNom) LIKE cast(:q as String) OR LOWER(l.nom) LIKE cast(:q as String)
+                   OR LOWER(p.commune.nom) LIKE cast(:q as String) OR LOWER(p.secteur.libelle) LIKE cast(:q as String))
             """;
 
     @Query(value = "SELECT p " + FILTRE + " ORDER BY p.secteur.ordre, p.secteur.code, p.numeroPv, p.id",

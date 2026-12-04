@@ -18,7 +18,7 @@ public interface DemandeReimpressionRepository extends JpaRepository<DemandeReim
     @Query("""
             select d from DemandeReimpression d join fetch d.titre t
             where (:statut is null or d.statut = :statut)
-            and (:demandeur is null or d.demandeur = :demandeur)
+            and (cast(:demandeur as String) is null or d.demandeur = cast(:demandeur as String))
             """)
     Page<DemandeReimpression> rechercher(@Param("statut") StatutDemande statut, @Param("demandeur") String demandeur, Pageable pageable);
 

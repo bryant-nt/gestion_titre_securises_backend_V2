@@ -14,10 +14,10 @@ public interface JournalConnexionRepository extends JpaRepository<JournalConnexi
 
     @Query("""
             select j from JournalConnexion j
-            where (:username is null or lower(j.username) like lower(concat('%', :username, '%')))
+            where (cast(:username as String) is null or lower(j.username) like lower(concat('%', cast(:username as String), '%')))
             and (:type is null or j.typeEvenement = :type)
-            and (:debut is null or j.dateEvenement >= :debut)
-            and (:fin is null or j.dateEvenement <= :fin)
+            and (cast(:debut as LocalDateTime) is null or j.dateEvenement >= cast(:debut as LocalDateTime))
+            and (cast(:fin as LocalDateTime) is null or j.dateEvenement <= cast(:fin as LocalDateTime))
             """)
     Page<JournalConnexion> rechercher(@Param("username") String username, @Param("type") TypeEvenementConnexion type,
                                       @Param("debut") LocalDateTime debut, @Param("fin") LocalDateTime fin, Pageable pageable);

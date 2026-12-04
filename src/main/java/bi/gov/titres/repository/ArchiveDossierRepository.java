@@ -26,9 +26,9 @@ public interface ArchiveDossierRepository extends JpaRepository<ArchiveDossier, 
     @Query(value = """
             select d from ArchiveDossier d left join fetch d.classeur c left join fetch c.etagere e left join fetch e.magasin m left join fetch m.bloc
             where d.supprime = false
-            and (:t1 is null or d.texteRecherche like :t1) and (:t2 is null or d.texteRecherche like :t2)
-            and (:t3 is null or d.texteRecherche like :t3) and (:t4 is null or d.texteRecherche like :t4)
-            and (:t5 is null or d.texteRecherche like :t5) and (:t6 is null or d.texteRecherche like :t6)
+            and (cast(:t1 as String) is null or d.texteRecherche like cast(:t1 as String)) and (cast(:t2 as String) is null or d.texteRecherche like cast(:t2 as String))
+            and (cast(:t3 as String) is null or d.texteRecherche like cast(:t3 as String)) and (cast(:t4 as String) is null or d.texteRecherche like cast(:t4 as String))
+            and (cast(:t5 as String) is null or d.texteRecherche like cast(:t5 as String)) and (cast(:t6 as String) is null or d.texteRecherche like cast(:t6 as String))
             and (:statut is null or d.statut = :statut)
             and (:classeurId is null or c.id = :classeurId or exists (select 1 from ArchiveElement x where x.dossier = d and x.classeur.id = :classeurId))
             and (:etagereId is null or e.id = :etagereId or exists (select 1 from ArchiveElement x where x.dossier = d and x.classeur.etagere.id = :etagereId))
@@ -37,9 +37,9 @@ public interface ArchiveDossierRepository extends JpaRepository<ArchiveDossier, 
             """, countQuery = """
             select count(d) from ArchiveDossier d left join d.classeur c left join c.etagere e left join e.magasin m
             where d.supprime = false
-            and (:t1 is null or d.texteRecherche like :t1) and (:t2 is null or d.texteRecherche like :t2)
-            and (:t3 is null or d.texteRecherche like :t3) and (:t4 is null or d.texteRecherche like :t4)
-            and (:t5 is null or d.texteRecherche like :t5) and (:t6 is null or d.texteRecherche like :t6)
+            and (cast(:t1 as String) is null or d.texteRecherche like cast(:t1 as String)) and (cast(:t2 as String) is null or d.texteRecherche like cast(:t2 as String))
+            and (cast(:t3 as String) is null or d.texteRecherche like cast(:t3 as String)) and (cast(:t4 as String) is null or d.texteRecherche like cast(:t4 as String))
+            and (cast(:t5 as String) is null or d.texteRecherche like cast(:t5 as String)) and (cast(:t6 as String) is null or d.texteRecherche like cast(:t6 as String))
             and (:statut is null or d.statut = :statut)
             and (:classeurId is null or c.id = :classeurId or exists (select 1 from ArchiveElement x where x.dossier = d and x.classeur.id = :classeurId))
             and (:etagereId is null or e.id = :etagereId or exists (select 1 from ArchiveElement x where x.dossier = d and x.classeur.etagere.id = :etagereId))

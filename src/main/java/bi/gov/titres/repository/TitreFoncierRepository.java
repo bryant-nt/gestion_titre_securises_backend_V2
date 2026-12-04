@@ -18,38 +18,38 @@ public interface TitreFoncierRepository extends JpaRepository<TitreFoncier, Long
             where t.supprime = false
             and (:statut is null or t.statut = :statut)
             and (:communeId is null or t.commune.id = :communeId)
-            and (:creePar is null or t.creePar = :creePar)
+            and (cast(:creePar as String) is null or t.creePar = cast(:creePar as String))
             and (:nature is null or t.nature = :nature)
-            and (:q is null
-                 or lower(t.numeroDossier) like lower(concat('%', :q, '%'))
-                 or lower(t.numeroCadastral) like lower(concat('%', :q, '%'))
-                 or lower(t.numeroPv) like lower(concat('%', :q, '%'))
-                 or lower(t.localite) like lower(concat('%', :q, '%'))
-                 or lower(concat(t.volume, ' ', t.folio)) like lower(concat('%', :q, '%'))
-                 or lower(concat(coalesce(t.remplaceVolume, ''), ' ', coalesce(t.remplaceFolio, ''))) like lower(concat('%', :q, '%'))
-                 or lower(t.remplaceNumero) like lower(concat('%', :q, '%'))
-                 or lower(p.nom) like lower(concat('%', :q, '%'))
-                 or lower(p.prenom) like lower(concat('%', :q, '%'))
-                 or lower(p.numeroPiece) like lower(concat('%', :q, '%')))
+            and (cast(:q as String) is null
+                 or lower(t.numeroDossier) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(t.numeroCadastral) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(t.numeroPv) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(t.localite) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(concat(t.volume, ' ', t.folio)) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(concat(coalesce(t.remplaceVolume, ''), ' ', coalesce(t.remplaceFolio, ''))) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(t.remplaceNumero) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(p.nom) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(p.prenom) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(p.numeroPiece) like lower(concat('%', cast(:q as String), '%')))
             """,
             countQuery = """
             select count(distinct t) from TitreFoncier t left join t.proprietaires p
             where t.supprime = false
             and (:statut is null or t.statut = :statut)
             and (:communeId is null or t.commune.id = :communeId)
-            and (:creePar is null or t.creePar = :creePar)
+            and (cast(:creePar as String) is null or t.creePar = cast(:creePar as String))
             and (:nature is null or t.nature = :nature)
-            and (:q is null
-                 or lower(t.numeroDossier) like lower(concat('%', :q, '%'))
-                 or lower(t.numeroCadastral) like lower(concat('%', :q, '%'))
-                 or lower(t.numeroPv) like lower(concat('%', :q, '%'))
-                 or lower(t.localite) like lower(concat('%', :q, '%'))
-                 or lower(concat(t.volume, ' ', t.folio)) like lower(concat('%', :q, '%'))
-                 or lower(concat(coalesce(t.remplaceVolume, ''), ' ', coalesce(t.remplaceFolio, ''))) like lower(concat('%', :q, '%'))
-                 or lower(t.remplaceNumero) like lower(concat('%', :q, '%'))
-                 or lower(p.nom) like lower(concat('%', :q, '%'))
-                 or lower(p.prenom) like lower(concat('%', :q, '%'))
-                 or lower(p.numeroPiece) like lower(concat('%', :q, '%')))
+            and (cast(:q as String) is null
+                 or lower(t.numeroDossier) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(t.numeroCadastral) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(t.numeroPv) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(t.localite) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(concat(t.volume, ' ', t.folio)) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(concat(coalesce(t.remplaceVolume, ''), ' ', coalesce(t.remplaceFolio, ''))) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(t.remplaceNumero) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(p.nom) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(p.prenom) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(p.numeroPiece) like lower(concat('%', cast(:q as String), '%')))
             """)
     Page<TitreFoncier> rechercher(@Param("q") String q, @Param("statut") StatutTitre statut,
                                   @Param("communeId") Long communeId, @Param("creePar") String creePar,

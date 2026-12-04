@@ -31,11 +31,11 @@ public interface ImpressionRepository extends JpaRepository<Impression, Long> {
     @Query("""
             select i from Impression i join fetch i.titre t
             where (:type is null or i.typeImpression = :type)
-            and (:q is null or lower(i.numeroSerie) like lower(concat('%', :q, '%'))
-                 or lower(t.numeroDossier) like lower(concat('%', :q, '%'))
-                 or lower(i.imprimePar) like lower(concat('%', :q, '%')))
-            and (:debut is null or i.imprimeLe >= :debut)
-            and (:fin is null or i.imprimeLe <= :fin)
+            and (cast(:q as String) is null or lower(i.numeroSerie) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(t.numeroDossier) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(i.imprimePar) like lower(concat('%', cast(:q as String), '%')))
+            and (cast(:debut as LocalDateTime) is null or i.imprimeLe >= cast(:debut as LocalDateTime))
+            and (cast(:fin as LocalDateTime) is null or i.imprimeLe <= cast(:fin as LocalDateTime))
             """)
     Page<Impression> rechercher(@Param("type") TypeImpression type, @Param("q") String q,
                                 @Param("debut") LocalDateTime debut, @Param("fin") LocalDateTime fin, Pageable pageable);

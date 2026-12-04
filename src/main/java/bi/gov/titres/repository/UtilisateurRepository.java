@@ -24,10 +24,10 @@ public interface UtilisateurRepository extends JpaRepository<Utilisateur, Long> 
 
     @Query("""
             select u from Utilisateur u where u.supprime = false
-            and (:q is null or lower(u.nom) like lower(concat('%', :q, '%'))
-                 or lower(u.prenom) like lower(concat('%', :q, '%'))
-                 or lower(u.username) like lower(concat('%', :q, '%'))
-                 or lower(u.email) like lower(concat('%', :q, '%')))
+            and (cast(:q as String) is null or lower(u.nom) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(u.prenom) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(u.username) like lower(concat('%', cast(:q as String), '%'))
+                 or lower(u.email) like lower(concat('%', cast(:q as String), '%')))
             and (:roleId is null or u.role.id = :roleId)
             """)
     Page<Utilisateur> rechercher(@Param("q") String q, @Param("roleId") Long roleId, Pageable pageable);
